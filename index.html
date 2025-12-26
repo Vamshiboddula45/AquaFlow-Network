@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 AquaFlow Network</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-water"></i>
+                <h1>AquaFlow Network</h1>
+            </div>
+            <div class="network-stats">
+                <span><i class="fas fa-project-diagram"></i> <span id="nodeCount">0</span></span>
+                <span><i class="fas fa-pipe"></i> <span id="pipeCount">0</span></span>
+                <span><i class="fas fa-tint"></i> <span id="totalFlow">0</span> L/s</span>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <!-- Add Node Card -->
+                <div class="card">
+                    <h3><i class="fas fa-plus-circle"></i> Add Node</h3>
+                    <form id="nodeForm">
+                        <div class="form-group">
+                            <input type="text" id="nodeName" placeholder="Node Name" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="nodeType">
+                                <option value="source">Source</option>
+                                <option value="tank">Tank</option>
+                                <option value="consumer">Consumer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="waterLevel" placeholder="Water Level (L)" step="0.1" required>
+                        </div>
+                        <button type="submit"><i class="fas fa-plus"></i> Add Node</button>
+                    </form>
+                </div>
+
+                <!-- Add Pipe Card -->
+                <div class="card">
+                    <h3><i class="fas fa-pipe"></i> Add Pipe</h3>
+                    <form id="pipeForm">
+                        <div class="form-group">
+                            <select id="fromNode" required>
+                                <option value="">From Node</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select id="toNode" required>
+                                <option value="">To Node</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="capacity" placeholder="Capacity (L/s)" step="0.1" required>
+                        </div>
+                        <button type="submit"><i class="fas fa-link"></i> Add Pipe</button>
+                    </form>
+                </div>
+
+                <!-- Update Flow Card -->
+                <div class="card">
+                    <h3><i class="fas fa-tint"></i> Update Flow</h3>
+                    <form id="flowForm">
+                        <div class="form-group">
+                            <select id="flowFromNode" required>
+                                <option value="">From Node</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select id="flowToNode" required>
+                                <option value="">To Node</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="flowAmount" placeholder="Flow Rate (L/s)" step="0.1" required>
+                        </div>
+                        <button type="submit"><i class="fas fa-sync"></i> Update Flow</button>
+                    </form>
+                </div>
+
+                <!-- Find Path Card -->
+                <div class="card">
+                    <h3><i class="fas fa-route"></i> Find Path</h3>
+                    <form id="pathForm">
+                        <div class="form-group">
+                            <select id="sourceNode" required>
+                                <option value="">Source Node</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select id="destNode" required>
+                                <option value="">Destination Node</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit"><i class="fas fa-search"></i> Find Path</button>
+                            <button type="button" id="clearPath" class="btn-secondary">Clear</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Visualization Area -->
+            <div class="visualization">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-network-wired"></i> Network Visualization</h3>
+                        <div class="controls">
+                            <button id="zoomIn" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button id="zoomOut" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button id="resetView" title="Reset View"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div id="network"></div>
+                </div>
+
+                <!-- Status Panel -->
+                <div class="card status-panel">
+                    <h3><i class="fas fa-info-circle"></i> Status</h3>
+                    <div id="status"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
